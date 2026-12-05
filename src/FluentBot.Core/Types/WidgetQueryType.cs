@@ -1,14 +1,14 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
 
-public class WidgetQueryType
+/// <summary>
+/// This object describes the type of a query from a widget. Currently, it can be one of
+/// </summary>
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
+[JsonDerivedType(typeof(WidgetQueryTypeData), "data")]
+[JsonDerivedType(typeof(WidgetQueryTypeSignData), "sign_data")]
+[JsonDerivedType(typeof(WidgetQueryTypeSentTransaction), "sent_transaction")]
+public abstract class WidgetQueryType
 {
-    /// <summary>
-    /// Type of the query, always “data”
-    /// </summary>
-    [JsonPropertyName("type")]
-    public string Type { get; set; } = null!;
-
-    public TonWalletCard MyProperty { get; set; }
 }

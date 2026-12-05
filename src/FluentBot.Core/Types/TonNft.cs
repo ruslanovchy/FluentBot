@@ -1,7 +1,10 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
 
+/// <summary>
+/// This object represents an NFT in the TON blockchain.
+/// </summary>
 public class TonNft
 {
     /// <summary>
@@ -44,5 +47,9 @@ public class TonNft
     [JsonPropertyName("attributes")]
     public IEnumerable<TonNftAttribute>? Attributes { get; set; }
 
-    public int MyProperty { get; set; }
+    /// <summary>
+    /// Optional. The unique gift corresponding to the NFT
+    /// </summary>
+    [JsonPropertyName("gift")]
+    public UniqueGift? Gift { get; set; }
 }

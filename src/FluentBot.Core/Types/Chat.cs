@@ -1,20 +1,61 @@
-﻿namespace FluentBot.Core.Types;
+using System.Text.Json.Serialization;
 
+namespace FluentBot.Core.Types;
+
+/// <summary>
+/// This object represents a chat.
+/// </summary>
 public class Chat
 {
-    public int Id { get; set; }
+    /// <summary>
+    /// Unique identifier for this chat. This number may have more than 32 significant bits and some programming
+    /// languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits,
+    /// so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
+    /// </summary>
+    [JsonPropertyName("id")]
+    [JsonRequired]
+    public long Id { get; set; }
 
-    public string Type { get; set; } = string.Empty;
+    /// <summary>
+    /// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
+    /// </summary>
+    [JsonPropertyName("type")]
+    [JsonRequired]
+    public string Type { get; set; } = null!;
 
-    public string Title { get; set; } = string.Empty;
+    /// <summary>
+    /// Optional. Title, for supergroups, channels and group chats
+    /// </summary>
+    [JsonPropertyName("title")]
+    public string? Title { get; set; }
 
-    public string Username { get; set; } = string.Empty;
+    /// <summary>
+    /// Optional. Username, for private chats, supergroups and channels if available
+    /// </summary>
+    [JsonPropertyName("username")]
+    public string? Username { get; set; }
 
-    public string FirstName { get; set; } = string.Empty;
+    /// <summary>
+    /// Optional. First name of the other party in a private chat
+    /// </summary>
+    [JsonPropertyName("first_name")]
+    public string? FirstName { get; set; }
 
-    public string LastName { get; set; } = string.Empty;
+    /// <summary>
+    /// Optional. Last name of the other party in a private chat
+    /// </summary>
+    [JsonPropertyName("last_name")]
+    public string? LastName { get; set; }
 
-    public bool IsForum { get; set; }
+    /// <summary>
+    /// Optional. True , if the supergroup chat is a forum (has topics enabled)
+    /// </summary>
+    [JsonPropertyName("is_forum")]
+    public bool? IsForum { get; set; }
 
-    public bool IsDirectMessages { get; set; }
+    /// <summary>
+    /// Optional. True , if the chat is the direct messages chat of a channel
+    /// </summary>
+    [JsonPropertyName("is_direct_messages")]
+    public bool? IsDirectMessages { get; set; }
 }

@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
 
@@ -22,16 +22,15 @@ public class ChosenInlineResult
     public User From { get; set; } = null!;
 
     /// <summary>
-    /// Optional. Sender location, only for bots that enabled user location requests via @BotFather 
-    /// or using the parameter needs_inline_query_location of the method setMySettings
+    /// Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the
+    /// parameter needs_inline_query_location of the method setMySettings
     /// </summary>
     [JsonPropertyName("location")]
     public Location? Location { get; set; }
 
     /// <summary>
-    /// Optional. Identifier of the sent inline message. 
-    /// Available only if there is an inline keyboard attached to the message. 
-    /// Will also be received in callback queries and can be used to edit the message.
+    /// Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached
+    /// to the message. Will also be received in callback queries and can be used to edit the message.
     /// </summary>
     [JsonPropertyName("inline_message_id")]
     public string? InlineMessageId { get; set; }
@@ -40,5 +39,6 @@ public class ChosenInlineResult
     /// The query that was used to obtain the result
     /// </summary>
     [JsonPropertyName("query")]
-    public string? Query { get; set; }
+    [JsonRequired]
+    public string Query { get; set; } = null!;
 }

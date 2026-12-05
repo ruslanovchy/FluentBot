@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
 
@@ -18,12 +18,13 @@ public class MessageReactionUpdated
     /// Unique identifier of the message inside the chat
     /// </summary>
     [JsonPropertyName("message_id")]
+    [JsonRequired]
     public int MessageId { get; set; }
 
     /// <summary>
     /// Optional. The user that changed the reaction, if the user isn't anonymous
     /// </summary>
-    [JsonPropertyName("message_id")]
+    [JsonPropertyName("user")]
     public User? User { get; set; }
 
     /// <summary>
@@ -36,17 +37,20 @@ public class MessageReactionUpdated
     /// Date of the change in Unix time
     /// </summary>
     [JsonPropertyName("date")]
+    [JsonRequired]
     public int Date { get; set; }
 
     /// <summary>
     /// Previous list of reaction types that were set by the user
     /// </summary>
     [JsonPropertyName("old_reaction")]
+    [JsonRequired]
     public IEnumerable<ReactionType> OldReaction { get; set; } = [];
 
     /// <summary>
     /// New list of reaction types that have been set by the user
     /// </summary>
     [JsonPropertyName("new_reaction")]
+    [JsonRequired]
     public IEnumerable<ReactionType> NewReaction { get; set; } = [];
 }

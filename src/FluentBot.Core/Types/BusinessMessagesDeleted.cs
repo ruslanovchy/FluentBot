@@ -1,18 +1,22 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
 
+/// <summary>
+/// This object is received when messages are deleted from a connected business account.
+/// </summary>
 public class BusinessMessagesDeleted
 {
     /// <summary>
     /// Unique identifier of the business connection
     /// </summary>
     [JsonPropertyName("business_connection_id")]
-    public string BusinessConnectionId { get; set; } = string.Empty;
+    [JsonRequired]
+    public string BusinessConnectionId { get; set; } = null!;
 
     /// <summary>
-    /// Information about a chat in the business account. 
-    /// The bot may not have access to the chat or the corresponding user.
+    /// Information about a chat in the business account. The bot may not have access to the chat or the
+    /// corresponding user.
     /// </summary>
     [JsonPropertyName("chat")]
     [JsonRequired]

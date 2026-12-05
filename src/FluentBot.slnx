@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FluentBot.Core/FluentBot.Core.csproj" />
+  <Project Path="FluentBot.Handlers/FluentBot.Handlers.csproj" />
+</Solution>

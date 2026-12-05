@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,4 +12,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(ReactionTypePaid), "paid")]
 public abstract class ReactionType
 {
+    /// <summary>
+    /// Type of the reaction
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract ReactionTypeKind Type { get; }
 }

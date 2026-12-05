@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class BackgroundTypeChatTheme : BackgroundType
     /// <summary>
     /// Type of the background, always “chat_theme”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override BackgroundTypeKind Type => BackgroundTypeKind.ChatTheme;
 
     /// <summary>
     /// Name of the chat theme, which is usually an emoji

@@ -7,6 +7,5 @@ namespace FluentBot.Core.Types;
 /// holds no information.
 /// </summary>
 public class GeneralForumTopicHidden
-
 {
 }

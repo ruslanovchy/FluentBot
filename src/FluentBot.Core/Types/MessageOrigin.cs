@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,4 +13,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(MessageOriginChannel), "channel")]
 public abstract class MessageOrigin
 {
+    /// <summary>
+    /// Type of the message origin
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract MessageOriginType Type { get; }
 }

@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichBlockTable : RichBlock
     /// <summary>
     /// Type of the block, always “table”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.Table;
 
     /// <summary>
     /// Cells of the table

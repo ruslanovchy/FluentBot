@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class OwnedGiftRegular : OwnedGift
     /// <summary>
     /// Type of the gift, always “regular”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override OwnedGiftType Type => OwnedGiftType.Regular;
 
     /// <summary>
     /// Information about the regular gift

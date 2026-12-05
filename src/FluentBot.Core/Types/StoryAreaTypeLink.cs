@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class StoryAreaTypeLink : StoryAreaType
     /// <summary>
     /// Type of the area, always “link”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override StoryAreaTypeKind Type => StoryAreaTypeKind.Link;
 
     /// <summary>
     /// HTTP or tg:// URL to be opened when the area is clicked

@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,9 +13,8 @@ public class ChatBoostSourceGiveaway : ChatBoostSource
     /// <summary>
     /// Source of the boost, always “giveaway”
     /// </summary>
-    [JsonPropertyName("source")]
-    [JsonRequired]
-    public string Source { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatBoostSourceType Source => ChatBoostSourceType.Giveaway;
 
     /// <summary>
     /// Identifier of a message in the chat with the giveaway; the message could have been deleted already. May

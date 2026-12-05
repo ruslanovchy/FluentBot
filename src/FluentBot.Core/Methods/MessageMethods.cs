@@ -2,7 +2,7 @@
 
 namespace FluentBot.Core.Methods;
 
-public static class TelegramBotClientMessages
+public static class MessageMethods
 {
     extension(ITelegramBotClient client)
     {

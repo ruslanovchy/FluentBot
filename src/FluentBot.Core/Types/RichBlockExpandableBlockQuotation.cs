@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class RichBlockExpandableBlockQuotation : RichBlock
     /// <summary>
     /// Type of the block, always “expandable_blockquote”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.ExpandableBlockquote;
 
     /// <summary>
     /// Content of the block

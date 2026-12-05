@@ -4,5 +4,10 @@ public abstract class RequestBase : IRequest
 {
     public abstract HttpMethod Method { get; }
 
-    public abstract string MethodUrl { get; }
+    public abstract string MethodName { get; }
+
+    public HttpContent ToHttpContent()
+    {
+        return JsonContent.Create(this);
+    }
 }

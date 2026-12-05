@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class WidgetQueryTypeSignData : WidgetQueryType
     /// <summary>
     /// Type of the query, always “sign_data”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override WidgetQueryTypeKind Type => WidgetQueryTypeKind.SignData;
 
     /// <summary>
     /// The wallet that signed the data

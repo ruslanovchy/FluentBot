@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichBlockAnchor : RichBlock
     /// <summary>
     /// Type of the block, always “anchor”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.Anchor;
 
     /// <summary>
     /// The name of the anchor

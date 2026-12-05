@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class ChatBoostSourcePremium : ChatBoostSource
     /// <summary>
     /// Source of the boost, always “premium”
     /// </summary>
-    [JsonPropertyName("source")]
-    [JsonRequired]
-    public string Source { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatBoostSourceType Source => ChatBoostSourceType.Premium;
 
     /// <summary>
     /// User that boosted the chat

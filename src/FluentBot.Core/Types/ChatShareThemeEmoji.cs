@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class ChatShareThemeEmoji : ChatShareTheme
     /// <summary>
     /// Type of the theme, always “emoji”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatShareThemeType Type => ChatShareThemeType.Emoji;
 
     /// <summary>
     /// The emoji; 0-6 regular or custom emoji

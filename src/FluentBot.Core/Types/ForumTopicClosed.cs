@@ -7,6 +7,5 @@ namespace FluentBot.Core.Types;
 /// information.
 /// </summary>
 public class ForumTopicClosed
-
 {
 }

@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,4 +13,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(BackgroundTypeChatTheme), "chat_theme")]
 public abstract class BackgroundType
 {
+    /// <summary>
+    /// Type of the background
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract BackgroundTypeKind Type { get; }
 }

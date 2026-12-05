@@ -1,4 +1,5 @@
 ﻿using FluentBot.Core.Configuration;
+using FluentBot.Core.Exceptions;
 using FluentBot.Core.Requests;
 
 namespace FluentBot.Core;
@@ -24,8 +25,11 @@ public class TelegramBotClient : ITelegramBotClient
 
 	public async Task<HttpResponseMessage> SendRequest(IRequest request)
 	{
-        var url = $"{options.ApiUrl}bot{options.ApiToken}/{request.MethodUrl}";
-        var requestMessage = new HttpRequestMessage(request.Method, url);
+        var url = $"{options.ApiUrl}bot{options.ApiToken}/{request.MethodName}";
+        var requestMessage = new HttpRequestMessage(request.Method, url)
+		{
+			Content = request.ToHttpContent()
+		};
 
         HttpResponseMessage responseMessage;
 
@@ -39,6 +43,8 @@ public class TelegramBotClient : ITelegramBotClient
             throw;
         }
 
+		var responseString = await responseMessage.Content.ReadAsStringAsync();
+
 		return responseMessage;
     }
 
@@ -46,8 +52,28 @@ public class TelegramBotClient : ITelegramBotClient
 	{
 		var responseMessage = await SendRequest(request);
 
-		responseMessage.EnsureSuccessStatusCode();
+		try
+        {
+            responseMessage.EnsureSuccessStatusCode();
+        }
+		catch (HttpRequestException ex)
+		{
+			var result = await responseMessage.Content.ReadFromJsonAsync<RequestResult>();
 
-		return await responseMessage.Content.ReadFromJsonAsync<TResult>();
+			if (result != null)
+			{
+				throw new RequestException(result.Description, ex);
+			}
+			throw;
+		}
+
+		var requestResult =  await responseMessage.Content.ReadFromJsonAsync<RequestResult<TResult>>();
+
+		if (requestResult == null)
+		{
+			return default;
+		}
+
+		return requestResult.Result;
 	}
 }

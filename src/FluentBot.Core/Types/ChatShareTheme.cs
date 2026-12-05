@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,4 +12,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(ChatShareThemeUniqueGift), "unique_gift")]
 public abstract class ChatShareTheme
 {
+    /// <summary>
+    /// Type of the theme, always “emoji”
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract ChatShareThemeType Type { get; }
 }

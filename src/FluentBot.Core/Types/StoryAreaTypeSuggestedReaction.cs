@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class StoryAreaTypeSuggestedReaction : StoryAreaType
     /// <summary>
     /// Type of the area, always “suggested_reaction”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override StoryAreaTypeKind Type => StoryAreaTypeKind.SuggestedReaction;
 
     /// <summary>
     /// Type of the reaction

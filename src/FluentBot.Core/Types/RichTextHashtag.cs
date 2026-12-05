@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichTextHashtag : RichText
     /// <summary>
     /// Type of the rich text, always “hashtag”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichTextType Type => RichTextType.Hashtag;
 
     /// <summary>
     /// The text

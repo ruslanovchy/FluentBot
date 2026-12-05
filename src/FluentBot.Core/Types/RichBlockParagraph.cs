@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichBlockParagraph : RichBlock
     /// <summary>
     /// Type of the block, always “paragraph”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.Paragraph;
 
     /// <summary>
     /// Text of the block

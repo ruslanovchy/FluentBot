@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -7,12 +8,8 @@ namespace FluentBot.Core.Types;
 /// </summary>
 public class PaidMediaPreview : PaidMedia
 {
-    /// <summary>
-    /// Type of the paid media, always “preview”
-    /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override PaidMediaType Type => PaidMediaType.Preview;
 
     /// <summary>
     /// Optional. Media width as defined by the sender

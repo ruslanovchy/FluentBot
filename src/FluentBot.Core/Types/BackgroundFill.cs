@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,4 +13,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(BackgroundFillFreeformGradient), "freeform_gradient")]
 public abstract class BackgroundFill
 {
+    /// <summary>
+    /// Type of the background fill
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract BackgroundFillType Type { get; }
 }

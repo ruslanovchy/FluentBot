@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class ReactionTypeCustomEmoji : ReactionType
     /// <summary>
     /// Type of the reaction, always “custom_emoji”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override ReactionTypeKind Type => ReactionTypeKind.CustomEmoji;
 
     /// <summary>
     /// Custom emoji identifier

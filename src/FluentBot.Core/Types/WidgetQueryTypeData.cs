@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class WidgetQueryTypeData : WidgetQueryType
     /// <summary>
     /// Type of the query, always “data”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override WidgetQueryTypeKind Type => WidgetQueryTypeKind.Data;
 
     /// <summary>
     /// Optional. TON wallet card of the user who sent the query, if it was sent to the bot along with the query

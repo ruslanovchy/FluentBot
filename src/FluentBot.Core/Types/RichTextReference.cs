@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichTextReference : RichText
     /// <summary>
     /// Type of the rich text, always “reference”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichTextType Type => RichTextType.Reference;
 
     /// <summary>
     /// Text of the reference

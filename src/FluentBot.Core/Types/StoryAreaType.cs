@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -13,4 +14,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(StoryAreaTypeUniqueGift), "unique_gift")]
 public abstract class StoryAreaType
 {
+    /// <summary>
+    /// Type of the area
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract StoryAreaTypeKind Type { get; }
 }

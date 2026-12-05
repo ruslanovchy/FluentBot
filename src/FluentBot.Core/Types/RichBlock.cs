@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -33,4 +34,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(RichBlockThinking), "thinking")]
 public abstract class RichBlock
 {
+    /// <summary>
+    /// Type of the block.
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract RichBlockType Type { get; }
 }

@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class ChatMemberOwner : ChatMember
     /// <summary>
     /// The member's status in the chat, always “creator”
     /// </summary>
-    [JsonPropertyName("status")]
-    [JsonRequired]
-    public string Status { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatMemberStatus Status => ChatMemberStatus.Creator;
 
     /// <summary>
     /// Information about the user

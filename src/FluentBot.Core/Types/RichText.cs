@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -36,4 +37,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(RichTextReferenceLink), "reference_link")]
 public abstract class RichText
 {
+    /// <summary>
+    /// Type of the rich text.
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract RichTextType Type { get; }
 }

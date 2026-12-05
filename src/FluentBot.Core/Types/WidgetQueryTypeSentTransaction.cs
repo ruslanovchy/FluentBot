@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class WidgetQueryTypeSentTransaction : WidgetQueryType
     /// <summary>
     /// Type of the query, always “sent_transaction”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override WidgetQueryTypeKind Type => WidgetQueryTypeKind.SentTransaction;
 
     /// <summary>
     /// The wallet from which the transaction was sent

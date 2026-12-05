@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class BackgroundTypePattern : BackgroundType
     /// <summary>
     /// Type of the background, always “pattern”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override BackgroundTypeKind Type => BackgroundTypeKind.Pattern;
 
     /// <summary>
     /// Document with the pattern

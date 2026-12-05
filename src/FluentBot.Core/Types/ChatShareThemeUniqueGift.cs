@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class ChatShareThemeUniqueGift : ChatShareTheme
     /// <summary>
     /// Type of the theme, always “unique_gift”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatShareThemeType Type => ChatShareThemeType.UniqueGift;
 
     /// <summary>
     /// The gift

@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class StoryAreaTypeLocation : StoryAreaType
     /// <summary>
     /// Type of the area, always “location”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override StoryAreaTypeKind Type => StoryAreaTypeKind.Location;
 
     /// <summary>
     /// Location latitude in degrees

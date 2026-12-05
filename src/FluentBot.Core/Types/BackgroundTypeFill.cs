@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class BackgroundTypeFill : BackgroundType
     /// <summary>
     /// Type of the background, always “fill”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override BackgroundTypeKind Type => BackgroundTypeKind.Fill;
 
     /// <summary>
     /// The background fill

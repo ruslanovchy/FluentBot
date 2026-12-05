@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class BackgroundFillGradient : BackgroundFill
     /// <summary>
     /// Type of the background fill, always “gradient”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override BackgroundFillType Type => BackgroundFillType.Gradient;
 
     /// <summary>
     /// Top color of the gradient in the RGB24 format

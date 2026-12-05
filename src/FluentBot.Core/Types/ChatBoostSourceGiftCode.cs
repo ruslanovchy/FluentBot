@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class ChatBoostSourceGiftCode : ChatBoostSource
     /// <summary>
     /// Source of the boost, always “gift_code”
     /// </summary>
-    [JsonPropertyName("source")]
-    [JsonRequired]
-    public string Source { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatBoostSourceType Source => ChatBoostSourceType.GiftCode;
 
     /// <summary>
     /// User for whom the gift code was created

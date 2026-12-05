@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,4 +11,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(OwnedGiftUnique), "unique")]
 public abstract class OwnedGift
 {
+    /// <summary>
+    /// Type of the gift
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract OwnedGiftType Type { get; }
 }

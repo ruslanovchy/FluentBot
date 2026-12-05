@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class EmojiTypeEmoji : EmojiType
     /// <summary>
     /// Type of the emoji, always “emoji”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override EmojiTypeKind Type => EmojiTypeKind.Emoji;
 
     /// <summary>
     /// The emoji

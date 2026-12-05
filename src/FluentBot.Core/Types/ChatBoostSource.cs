@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,4 +12,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(ChatBoostSourceGiveaway), "giveaway")]
 public abstract class ChatBoostSource
 {
+    /// <summary>
+    /// Source of the boost
+    /// </summary>
+    [JsonPropertyName("source")]
+    public abstract ChatBoostSourceType Source { get; }
 }

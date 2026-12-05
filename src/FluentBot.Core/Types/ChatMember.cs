@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -15,4 +16,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(ChatMemberBanned), "kicked")]
 public abstract class ChatMember
 {
+    /// <summary>
+    /// The member's status in the chat, always “creator”
+    /// </summary>
+    [JsonPropertyName("status")]
+    public abstract ChatMemberStatus Status { get; }
 }

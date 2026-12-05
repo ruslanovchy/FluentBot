@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class ChatMemberLeft : ChatMember
     /// <summary>
     /// The member's status in the chat, always “left”
     /// </summary>
-    [JsonPropertyName("status")]
-    [JsonRequired]
-    public string Status { get; set; } = null!;
+    [JsonIgnore]
+    public override ChatMemberStatus Status => ChatMemberStatus.Left;
 
     /// <summary>
     /// Information about the user

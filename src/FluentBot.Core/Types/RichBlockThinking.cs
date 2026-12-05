@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,9 +13,8 @@ public class RichBlockThinking : RichBlock
     /// <summary>
     /// Type of the block, always “thinking”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.Thinking;
 
     /// <summary>
     /// Text of the block. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended

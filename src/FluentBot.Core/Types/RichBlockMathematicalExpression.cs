@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,9 +12,8 @@ public class RichBlockMathematicalExpression : RichBlock
     /// <summary>
     /// Type of the block, always “mathematical_expression”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichBlockType Type => RichBlockType.MathematicalExpression;
 
     /// <summary>
     /// The mathematical expression in LaTeX format

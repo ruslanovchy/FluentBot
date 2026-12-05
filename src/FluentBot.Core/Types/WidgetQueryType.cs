@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -11,4 +12,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(WidgetQueryTypeSentTransaction), "sent_transaction")]
 public abstract class WidgetQueryType
 {
+    /// <summary>
+    /// Type of the query
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract WidgetQueryTypeKind Type { get; }
 }

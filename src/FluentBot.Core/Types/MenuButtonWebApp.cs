@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -5,14 +6,13 @@ namespace FluentBot.Core.Types;
 /// <summary>
 /// Represents a menu button, which launches a Web App .
 /// </summary>
-public class MenuButtonWebApp
+public class MenuButtonWebApp : MenuButton
 {
     /// <summary>
     /// Type of the button, must be web_app
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override MenuButtonType Type => MenuButtonType.WebApp;
 
     /// <summary>
     /// Text on the button

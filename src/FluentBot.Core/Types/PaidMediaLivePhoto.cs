@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -7,12 +8,8 @@ namespace FluentBot.Core.Types;
 /// </summary>
 public class PaidMediaLivePhoto : PaidMedia
 {
-    /// <summary>
-    /// Type of the paid media, always “live_photo”
-    /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override PaidMediaType Type => PaidMediaType.LivePhoto;
 
     /// <summary>
     /// The photo

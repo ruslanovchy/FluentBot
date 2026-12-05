@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class RichTextCustomEmoji : RichText
     /// <summary>
     /// Type of the rich text, always “custom_emoji”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override RichTextType Type => RichTextType.CustomEmoji;
 
     /// <summary>
     /// Unique identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the

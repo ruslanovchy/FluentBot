@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -7,12 +8,8 @@ namespace FluentBot.Core.Types;
 /// </summary>
 public class MessageOriginChat : MessageOrigin
 {
-    /// <summary>
-    /// Type of the message origin, always “chat”
-    /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override MessageOriginType Type => MessageOriginType.Chat;
 
     /// <summary>
     /// Date the message was sent originally in Unix time

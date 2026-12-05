@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,4 +11,9 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(EmojiTypeCustomEmoji), "custom_emoji")]
 public abstract class EmojiType
 {
+    /// <summary>
+    /// Type of the emoji
+    /// </summary>
+    [JsonPropertyName("type")]
+    public abstract EmojiTypeKind Type { get; }
 }

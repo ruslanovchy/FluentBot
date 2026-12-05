@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -10,9 +11,8 @@ public class BackgroundFillSolid : BackgroundFill
     /// <summary>
     /// Type of the background fill, always “solid”
     /// </summary>
-    [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; set; } = null!;
+    [JsonIgnore]
+    public override BackgroundFillType Type => BackgroundFillType.Solid;
 
     /// <summary>
     /// The color of the background fill in the RGB24 format

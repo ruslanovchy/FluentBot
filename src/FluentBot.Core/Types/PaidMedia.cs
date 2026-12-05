@@ -1,3 +1,4 @@
+using FluentBot.Core.Enums;
 using System.Text.Json.Serialization;
 
 namespace FluentBot.Core.Types;
@@ -12,4 +13,7 @@ namespace FluentBot.Core.Types;
 [JsonDerivedType(typeof(PaidMediaVideo), "video")]
 public abstract class PaidMedia
 {
+    /// <summary>Type of the paid media</summary>
+    [JsonPropertyName("type")]
+    public abstract PaidMediaType Type { get; }
 }

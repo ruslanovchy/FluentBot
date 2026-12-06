@@ -7,6 +7,8 @@ namespace FluentBot.Core.Types;
 /// examples). Not supported in channels and for messages sent on behalf of a business account.
 /// </summary>
 [JsonDerivedType(typeof(InlineKeyboardMarkup))]
+[JsonDerivedType(typeof(ReplyKeyboardRemove))]
+[JsonDerivedType(typeof(ForceReplyMarkup))]
 public class ReplyKeyboardMarkup
 {
     /// <summary>
@@ -59,5 +61,5 @@ public class ReplyKeyboardMarkup
     /// the bot's message and tapped 'Reply'
     /// </summary>
     [JsonPropertyName("force_reply")]
-    public bool? ForceReply { get; set; }
+    public virtual bool? ForceReply { get; set; }
 }

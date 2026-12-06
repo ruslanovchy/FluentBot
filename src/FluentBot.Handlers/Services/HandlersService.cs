@@ -1,5 +1,6 @@
 ﻿using FluentBot.Handlers.Attributes;
 using FluentBot.Handlers.Entities;
+using FluentBot.Handlers.Handler;
 using FluentBot.Handlers.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -10,7 +11,7 @@ public class HandlersService : IHandlersService
 {
     public IEnumerable<Type> GetAllHandlerTypesFromAssembly()
     {
-        var handlerBaseType = typeof(BotCommandHandler);
+        var handlerBaseType = typeof(UpdateHandler);
 
         var allTypes = AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(a => a.GetTypes())
@@ -35,7 +36,7 @@ public class HandlersService : IHandlersService
 
     private static List<BotHandlerActionInfo> GetHandlerActionDescriptors(Type handlerType, List<string> commands)
     {
-        var handlerBaseType = typeof(BotCommandHandler);
+        var handlerBaseType = typeof(UpdateHandler);
 
         ObjectFactory factory = ActivatorUtilities.CreateFactory(handlerType, Type.EmptyTypes);
 
@@ -50,7 +51,7 @@ public class HandlersService : IHandlersService
 
         foreach (var method in methods)
         {
-            var attributes = method.GetCustomAttributes<BotCommandAttribute>();
+            var attributes = method.GetCustomAttributes<CommandAttribute>();
 
             if (!attributes.Any())
             {

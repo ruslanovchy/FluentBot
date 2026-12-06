@@ -32,11 +32,20 @@ public class TelegramBotClient : ITelegramBotClient
 	public async Task<HttpResponseMessage> SendRequest(IRequest request, CancellationToken cancellationToken = default)
 	{
         var url = $"{options.ApiUrl}bot{options.ApiToken}/{request.MethodName}";
+		HttpRequestMessage requestMessage;
 
-		var requestMessage = new HttpRequestMessage(request.Method, url)
+        try
+        {
+            requestMessage = new HttpRequestMessage(request.Method, url)
+            {
+                Content = request.ToHttpContent(BotJsonOptions.Options)
+            };
+        }
+		catch (Exception ex)
 		{
-			Content = request.ToHttpContent(BotJsonOptions.Options)
-		};
+
+			throw;
+		}
 
         HttpResponseMessage responseMessage;
 

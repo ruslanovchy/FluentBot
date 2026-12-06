@@ -2,6 +2,7 @@
 using FluentBot.Core.Types;
 using FluentBot.Handlers.Configuration;
 using FluentBot.Handlers.Entities;
+using FluentBot.Handlers.Handler;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FluentBot.Handlers.Services;
@@ -45,7 +46,7 @@ public class BotHandlerDispatcher : IBotHandlerDispatcher
         }
 
         await using AsyncServiceScope scope = serviceProvider.CreateAsyncScope();
-        var handlerInstance = action.HandlerFactory(scope.ServiceProvider, arguments: null) as BotCommandHandler ?? throw new Exception("Cannot construct handler.");
+        var handlerInstance = action.HandlerFactory(scope.ServiceProvider, arguments: null) as UpdateHandler ?? throw new Exception("Cannot construct handler.");
 
         handlerInstance.Update = update;
         handlerInstance.Message = update.Message;

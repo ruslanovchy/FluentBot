@@ -8,6 +8,10 @@ namespace FluentBot.Core.Types;
 /// </summary>
 public class InlineKeyboardButton : KeyboardButton
 {
+    public InlineKeyboardButton()
+    {
+    }
+
     public InlineKeyboardButton(string text, string callbackData)
     {
         Text = text;

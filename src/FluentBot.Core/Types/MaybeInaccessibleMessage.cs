@@ -6,7 +6,8 @@ namespace FluentBot.Core.Types;
 /// <summary>
 /// This object describes a message that can be inaccessible to the bot. It can be one of
 /// </summary>
-public abstract class MaybeInaccessibleMessage 
+[JsonConverter(typeof(MaybeInaccessibleMessageConverter))]
+public abstract class MaybeInaccessibleMessage
 {
 }
 /// <summary>

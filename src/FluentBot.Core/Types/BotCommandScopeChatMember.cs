@@ -27,5 +27,5 @@ public class BotCommandScopeChatMember : BotCommandScope
     /// </summary>
     [JsonPropertyName("user_id")]
     [JsonRequired]
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 }

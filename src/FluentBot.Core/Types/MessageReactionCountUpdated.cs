@@ -19,7 +19,7 @@ public class MessageReactionCountUpdated
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int MessageId { get; set; }
+    public long MessageId { get; set; }
 
     /// <summary>
     /// Date of the change in Unix time

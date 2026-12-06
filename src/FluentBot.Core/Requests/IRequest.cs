@@ -1,4 +1,6 @@
-﻿namespace FluentBot.Core.Requests;
+﻿using System.Text.Json;
+
+namespace FluentBot.Core.Requests;
 
 public interface IRequest
 {
@@ -16,5 +18,5 @@ public interface IRequest
     /// Creates Http content for request.
     /// </summary>
     /// <returns>Http content.</returns>
-    HttpContent ToHttpContent();
+    HttpContent ToHttpContent(JsonSerializerOptions? jsonOptions = null);
 }

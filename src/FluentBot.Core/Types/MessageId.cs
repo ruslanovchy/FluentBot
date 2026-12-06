@@ -14,5 +14,5 @@ public class MessageId
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int Id { get; set; }
+    public long Id { get; set; }
 }

@@ -12,7 +12,7 @@ public class ForumTopic
     /// </summary>
     [JsonPropertyName("message_thread_id")]
     [JsonRequired]
-    public int MessageThreadId { get; set; }
+    public long MessageThreadId { get; set; }
 
     /// <summary>
     /// Name of the topic

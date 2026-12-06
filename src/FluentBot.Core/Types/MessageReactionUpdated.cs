@@ -19,7 +19,7 @@ public class MessageReactionUpdated
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int MessageId { get; set; }
+    public long MessageId { get; set; }
 
     /// <summary>
     /// Optional. The user that changed the reaction, if the user isn't anonymous

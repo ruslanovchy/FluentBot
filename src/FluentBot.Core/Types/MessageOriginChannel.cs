@@ -30,7 +30,7 @@ public class MessageOriginChannel : MessageOrigin
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int MessageId { get; set; }
+    public long MessageId { get; set; }
 
     /// <summary>
     /// Optional. Signature of the original post author

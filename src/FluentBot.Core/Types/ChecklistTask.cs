@@ -12,7 +12,7 @@ public class ChecklistTask
     /// </summary>
     [JsonPropertyName("id")]
     [JsonRequired]
-    public int Id { get; set; }
+    public long Id { get; set; }
 
     /// <summary>
     /// Text of the task

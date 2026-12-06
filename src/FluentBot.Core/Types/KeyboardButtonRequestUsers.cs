@@ -14,7 +14,7 @@ public class KeyboardButtonRequestUsers
     /// </summary>
     [JsonPropertyName("request_id")]
     [JsonRequired]
-    public int RequestId { get; set; }
+    public long RequestId { get; set; }
 
     /// <summary>
     /// Optional. Pass True to request bots, pass False to request regular users. If not specified, no additional

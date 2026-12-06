@@ -25,5 +25,5 @@ public class MessageGenerationStopped
     /// </summary>
     [JsonPropertyName("draft_id")]
     [JsonRequired]
-    public int DraftId { get; set; }
+    public long DraftId { get; set; }
 }

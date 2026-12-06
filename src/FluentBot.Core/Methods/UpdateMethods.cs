@@ -18,10 +18,11 @@ public static class UpdateMethods
     /// <returns></returns>
     public static async Task<List<Update>?> GetUpdates(
         this ITelegramBotClient client,
-        int? offset = null,
+        long? offset = null,
         int? limit = null,
         int? timeout = null,
-        UpdateType[]? updateTypes = null)
+        UpdateType[]? updateTypes = null,
+        CancellationToken cancellationToken = default)
     {
         var response = await client.SendRequest<List<Update>>(new GetUpdatesRequest()
         {
@@ -29,7 +30,7 @@ public static class UpdateMethods
             Limit = limit,
             Timeout = timeout,
             AllowedUpdates = updateTypes
-        });
+        }, cancellationToken);
         return response;
     }
 }

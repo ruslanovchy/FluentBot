@@ -6,35 +6,13 @@ namespace FluentBot.Core.Types;
 /// This object represents one button of an inline keyboard. Exactly one of the fields other than text ,
 /// icon_custom_emoji_id , and style must be used to specify the type of the button.
 /// </summary>
-public class InlineKeyboardButton
+public class InlineKeyboardButton : KeyboardButton
 {
     public InlineKeyboardButton(string text, string callbackData)
     {
         Text = text;
         CallbackData = callbackData;
     }
-
-    /// <summary>
-    /// Label text on the button
-    /// </summary>
-    [JsonPropertyName("text")]
-    [JsonRequired]
-    public string Text { get; set; } = null!;
-
-    /// <summary>
-    /// Optional. Unique identifier of the custom emoji shown before the text of the button. Can only be used by
-    /// bots that purchased additional usernames on Fragment or in the messages directly sent by the bot to
-    /// private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription.
-    /// </summary>
-    [JsonPropertyName("icon_custom_emoji_id")]
-    public string? IconCustomEmojiId { get; set; }
-
-    /// <summary>
-    /// Optional. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If
-    /// omitted, then an app-specific style is used.
-    /// </summary>
-    [JsonPropertyName("style")]
-    public string? Style { get; set; }
 
     /// <summary>
     /// Optional. HTTP or tg:// URL to be opened when the button is pressed. Links tg://user?id=&lt;user_id&gt;
@@ -49,15 +27,6 @@ public class InlineKeyboardButton
     /// </summary>
     [JsonPropertyName("callback_data")]
     public string? CallbackData { get; set; }
-
-    /// <summary>
-    /// Optional. Description of the Web App that will be launched when the user presses the button. The Web App
-    /// will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery .
-    /// Available only in private chats between a user and the bot. Not supported for messages sent on behalf of
-    /// a business account and ephemeral messages.
-    /// </summary>
-    [JsonPropertyName("web_app")]
-    public WebAppInfo? WebApp { get; set; }
 
     /// <summary>
     /// Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the

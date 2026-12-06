@@ -17,7 +17,7 @@ public class Update
     /// </summary>
     [JsonPropertyName("update_id")]
     [JsonRequired]
-    public int UpdateId { get; set; }
+    public long UpdateId { get; set; }
 
     /// <summary>
     /// Optional. New incoming message of any kind - text, photo, sticker, etc.

@@ -13,7 +13,7 @@ public class ChatShareThemeBackdrop
     /// </summary>
     [JsonPropertyName("id")]
     [JsonRequired]
-    public int Id { get; set; }
+    public long Id { get; set; }
 
     /// <summary>
     /// Name of the backdrop

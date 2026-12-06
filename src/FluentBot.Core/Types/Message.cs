@@ -15,7 +15,7 @@ public class Message : MaybeInaccessibleMessage
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int MessageId { get; set; }
+    public long MessageId { get; set; }
 
     /// <summary>
     /// Optional. Unique identifier of a message thread or forum topic to which the message belongs; for

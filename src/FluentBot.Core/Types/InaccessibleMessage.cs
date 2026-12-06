@@ -19,7 +19,7 @@ public class InaccessibleMessage : MaybeInaccessibleMessage
     /// </summary>
     [JsonPropertyName("message_id")]
     [JsonRequired]
-    public int MessageId { get; set; }
+    public long MessageId { get; set; }
 
     /// <summary>
     /// Always 0. The field can be used to differentiate regular and inaccessible messages.

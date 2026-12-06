@@ -6,13 +6,13 @@ namespace FluentBot.Core.Types;
 /// This object represents a custom keyboard with reply options (see Introduction to bots for details and
 /// examples). Not supported in channels and for messages sent on behalf of a business account.
 /// </summary>
+[JsonDerivedType(typeof(InlineKeyboardMarkup))]
 public class ReplyKeyboardMarkup
 {
     /// <summary>
     /// Array of button rows, each represented by an Array of KeyboardButton objects
     /// </summary>
     [JsonPropertyName("keyboard")]
-    [JsonRequired]
     public IEnumerable<IEnumerable<KeyboardButton>> Keyboard { get; set; } = [];
 
     /// <summary>

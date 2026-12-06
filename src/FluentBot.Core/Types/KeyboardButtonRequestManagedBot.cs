@@ -14,7 +14,7 @@ public class KeyboardButtonRequestManagedBot
     /// </summary>
     [JsonPropertyName("request_id")]
     [JsonRequired]
-    public int RequestId { get; set; }
+    public long RequestId { get; set; }
 
     /// <summary>
     /// Optional. Suggested name for the bot

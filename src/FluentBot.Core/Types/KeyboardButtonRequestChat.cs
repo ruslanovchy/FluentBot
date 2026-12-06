@@ -15,7 +15,7 @@ public class KeyboardButtonRequestChat
     /// </summary>
     [JsonPropertyName("request_id")]
     [JsonRequired]
-    public int RequestId { get; set; }
+    public long RequestId { get; set; }
 
     /// <summary>
     /// Pass True to request a channel chat, pass False to request a group or a supergroup chat

@@ -19,7 +19,7 @@ public class InlineKeyboardMarkupBuilder
         return new InlineKeyboardMarkup(rows);
     }
 
-    public InlineKeyboardMarkupBuilder WithRow()
+    public InlineKeyboardMarkupBuilder Row()
     {
         if (currentRow.Count == 0)
         {
@@ -32,7 +32,7 @@ public class InlineKeyboardMarkupBuilder
         return this;
     }
 
-    public InlineKeyboardMarkupBuilder WithButton(string text, string callbackData)
+    public InlineKeyboardMarkupBuilder Button(string text, string callbackData)
     {
         if (currentRow == null)
         {

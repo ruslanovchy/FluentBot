@@ -22,7 +22,7 @@ public class GetUpdatesRequest : RequestBase
     /// All previous updates will be forgotten.
     /// </summary>
     [JsonPropertyName("offset")]
-    public int? Offset { get; set; } = null;
+    public long? Offset { get; set; } = null;
 
     /// <summary>
     /// Limits the number of updates to be retrieved. 

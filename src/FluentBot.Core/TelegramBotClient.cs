@@ -1,5 +1,6 @@
 ﻿using FluentBot.Core.Configuration;
 using FluentBot.Core.Exceptions;
+using FluentBot.Core.Polling;
 using FluentBot.Core.Requests;
 
 namespace FluentBot.Core;
@@ -8,6 +9,7 @@ public class TelegramBotClient : ITelegramBotClient
 {
     private readonly HttpClient httpClient;
 	private readonly TelegramBotOptions options;
+	private readonly PollingHandler pollingHandler;
 
 	public TelegramBotClient(Action<TelegramBotOptionsBuilder> configure)
 	{
@@ -21,21 +23,26 @@ public class TelegramBotClient : ITelegramBotClient
 		}
 
 		httpClient = new HttpClient();
+
+		pollingHandler = new(this, options);
 	}
 
-	public async Task<HttpResponseMessage> SendRequest(IRequest request)
+	public PollingHandler PollingHandler => pollingHandler;
+
+	public async Task<HttpResponseMessage> SendRequest(IRequest request, CancellationToken cancellationToken = default)
 	{
         var url = $"{options.ApiUrl}bot{options.ApiToken}/{request.MethodName}";
-        var requestMessage = new HttpRequestMessage(request.Method, url)
+
+		var requestMessage = new HttpRequestMessage(request.Method, url)
 		{
-			Content = request.ToHttpContent()
+			Content = request.ToHttpContent(BotJsonOptions.Options)
 		};
 
         HttpResponseMessage responseMessage;
 
         try
         {
-            responseMessage = await httpClient.SendAsync(requestMessage);
+            responseMessage = await httpClient.SendAsync(requestMessage, cancellationToken);
         }
         catch (Exception)
         {
@@ -43,14 +50,15 @@ public class TelegramBotClient : ITelegramBotClient
             throw;
         }
 
+		var requestString = await requestMessage.Content.ReadAsStringAsync();
 		var responseString = await responseMessage.Content.ReadAsStringAsync();
 
 		return responseMessage;
     }
 
-	public async Task<TResult?> SendRequest<TResult>(IRequest request)
+	public async Task<TResult?> SendRequest<TResult>(IRequest request, CancellationToken cancellationToken = default)
 	{
-		var responseMessage = await SendRequest(request);
+		var responseMessage = await SendRequest(request, cancellationToken);
 
 		try
         {
